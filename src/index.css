@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --sidebar: #121218;
+  --sidebar-foreground: #F4F4F6;
+  --sidebar-muted: #9497A8;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+
+  --background: #F7F8FA;
+  --foreground: #111116;
+
+  --card: #FFFFFF;
+  --card-foreground: #111116;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #111116;
+
+  --primary: #14141B;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #ECEEF2;
+  --secondary-foreground: #111116;
+
+  --muted: #F0F1F5;
+  --muted-foreground: #6E7180;
+
+  --accent: #ECEBFF;
+  --accent-foreground: #111116;
+
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #ECEEF2;
+  --input: #ECEEF2;
+  --ring: #14141B;
+
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --status-done: #22C55E;
+  --status-draft: #F59E0B;
+  --status-error: #EF4444;
+
+  --radius: 1rem;
+}
+
+.dark {
+  --sidebar: #0C0C10;
+  --sidebar-foreground: #F4F4F6;
+  --sidebar-muted: #9497A8;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+
+  --background: #121216;
+  --foreground: #F4F4F6;
+
+  --card: #1A1A22;
+  --card-foreground: #F4F4F6;
+
+  --popover: #1A1A22;
+  --popover-foreground: #F4F4F6;
+
+  --primary: #FFFFFF;
+  --primary-foreground: #111116;
+
+  --secondary: #24242E;
+  --secondary-foreground: #F4F4F6;
+
+  --muted: #20202A;
+  --muted-foreground: #9497A8;
+
+  --accent: #2A2845;
+  --accent-foreground: #F4F4F6;
+
+  --destructive: #F87171;
+  --destructive-foreground: #111116;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #F4F4F6;
+
+  --glass-bg: rgba(22, 22, 30, 0.80);
+  --status-done: #4ADE80;
+  --status-draft: #FBBF24;
+  --status-error: #F87171;
+}
+
+@theme inline {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-status-done: var(--status-done);
+  --color-status-draft: var(--status-draft);
+  --color-status-error: var(--status-error);
+
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Efek frosted glass hanya digunakan pada elemen melayang (header, modal, panel, dock). */
+.glass-surface {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #111116 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-document {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #111116 !important;
+  }
+
+  .print-document h1,
+  .print-document h2,
+  .print-document h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-document pre,
+  .print-document table,
+  .print-document svg {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    max-width: 100% !important;
+  }
+}
